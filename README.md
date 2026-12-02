@@ -26,7 +26,7 @@ Tessera does not invent a fourth design doctrine. It routes to the right existin
 ## Install
 
 ```
-git clone https://github.com/<your-user>/tessera.git
+git clone https://github.com/0xshalah/tessera.git
 cd tessera
 ./install.sh
 ```
