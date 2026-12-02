@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Validate a Tessera SKILL.md: frontmatter, description length, required sections."""
+import re
+import sys
+from pathlib import Path
+
+REQUIRED_SECTIONS = [
+    "Routing table",
+    "Non negotiable authorities",
+    "Build pipeline",
+    "Repair pipeline",
+    "Degradation",
+    "Credit",
+    "Red lines",
+]
+
+MAX_DESCRIPTION = 60
+
+
+def split_frontmatter(text):
+    if not text.startswith("---"):
+        return None, text
+    end = text.find("\n---", 3)
+    if end == -1:
+        return None, text
+    return text[3:end], text[end + 4 :]
+
+
+def parse_simple_yaml(block):
+    """Parse top level scalars only. Enough for frontmatter checks, no dependency."""
+    data = {}
+    for raw in block.splitlines():
+        line = raw.rstrip()
+        if not line or line.startswith("#") or line.startswith(" "):
+            continue
+        if ":" not in line:
+            continue
+        key, _, value = line.partition(":")
+        data[key.strip()] = value.strip().strip('"').strip("'")
+    return data
+
+
+def main(argv):
+    if len(argv) != 2:
+        print("usage: validate-skill.py <path to SKILL.md>")
+        return 2
+
+    path = Path(argv[1]).expanduser()
+    if not path.is_file():
+        print(f"FAIL: not a file: {path}")
+        return 1
+
+    text = path.read_text(encoding="utf-8")
+    front, body = split_frontmatter(text)
+    errors = []
+
+    if front is None:
+        errors.append("missing YAML frontmatter delimited by --- lines")
+        meta = {}
+    else:
+        meta = parse_simple_yaml(front)
+
+    for key in ("name", "description", "version"):
+        if not meta.get(key):
+            errors.append(f"frontmatter missing required key: {key}")
+
+    if meta.get("name") and meta["name"] != "tessera":
+        errors.append(f"name must be 'tessera', found '{meta['name']}'")
+
+    desc = meta.get("description", "")
+    if desc and len(desc) > MAX_DESCRIPTION:
+        errors.append(f"description is {len(desc)} chars, limit is {MAX_DESCRIPTION}")
+
+    if meta.get("description", "").strip().lower() in {"creative", "productivity"}:
+        errors.append("description must not be a category name")
+
+    version = meta.get("version", "")
+    if version and not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        errors.append(f"version must be semver like 1.4.0, found '{version}'")
+
+    for section in REQUIRED_SECTIONS:
+        if not re.search(rf"^#+\s+{re.escape(section)}", body, re.MULTILINE | re.IGNORECASE):
+            errors.append(f"missing section: {section}")
+
+    banned = "\u2014"
+    if banned in text:
+        errors.append("em dash found, this project forbids it")
+
+    if errors:
+        print(f"FAIL: {len(errors)} problem(s) in {path}")
+        for e in errors:
+            print(f"  - {e}")
+        return 1
+
+    print(f"OK: {path} ({len(text)} chars, description {len(desc)} chars)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

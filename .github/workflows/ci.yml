@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate SKILL.md
+        run: python3 scripts/validate-skill.py SKILL.md
+
+      - name: No em dash anywhere
+        run: |
+          if grep -rIl $'\u2014' --exclude-dir=.git . ; then
+            echo "em dash found in the files listed above"
+            exit 1
+          fi
+
+      - name: Shellcheck install script
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y shellcheck
+          shellcheck install.sh
+
+      - name: Install script is idempotent
+        run: |
+          ./install.sh
+          ./install.sh
+          test -f "$HOME/.hermes/skills/creative/tessera/SKILL.md"
+
+  markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Link check
+        uses: lycheeverse/lychee-action@v1
+        with:
+          args: --no-progress --offline '**/*.md'
+          fail: true

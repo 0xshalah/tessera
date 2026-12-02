@@ -1,0 +1,72 @@
+# Tessera
+
+UI craft router for Hermes Agent. One front door for interfaces that look designed, obey the product design system, pass accessibility, and stay fast.
+
+Tessera does not invent a fourth design doctrine. It routes to the right existing skill, then enforces the gates.
+
+## What it decides
+
+| Signal | Owner | What loads |
+|---|---|---|
+| New page, no `project.json`, no `DESIGN.md` | Hallmark | SKILL.md plus flow references |
+| Existing system, new page | StyleSeed tokens, Hallmark direction | StyleSeed SKILL.md, Hallmark Flow 1 to 5 |
+| Old screen, no system, code available | unslop | unslop SKILL.md, signs reference |
+| Only a URL or a screenshot | unslop | snapshot script, then audit |
+| Old screen inside a system | StyleSeed | ss-audit or ss-build |
+| Component inside a system | StyleSeed | ss-component |
+| Standalone component | Hallmark | component scope |
+
+## Hard gates
+
+1. No interface ships with an open `serious` or `critical` accessibility finding. That is a threshold, not advice.
+2. `sloplint --render --tier floor` must have zero FAIL before handoff.
+3. Performance numbers are only reported when a runnable page exists. Otherwise they stay hypotheses and are labelled as such.
+4. Facts are never invented. Missing numbers, quotes, logos, or testimonials simply do not exist.
+
+## Install
+
+```
+git clone https://github.com/<your-user>/tessera.git
+cd tessera
+./install.sh
+```
+
+`install.sh` copies the skill into `~/.hermes/skills/creative/tessera` and, when they are missing, warns which sibling skills the routes depend on.
+
+### Dependencies
+
+Tessera is a router, so the skills it routes to must exist:
+
+- `hallmark` (required for new pages)
+- `styleseed` (required for system work)
+- `unslop` (required for repairs, CC BY 4.0, credit Damir Sokolovsky)
+- `extract-design-system` (optional, system extraction from a legacy site)
+- `a11y-agents` (required gate, vendored, not installed as skills)
+- `web-quality-skills` (optional performance budgets)
+
+Vendored scanners live under `~/.hermes/vendor/design/`. Copy them there, do not register their 113 sub skills individually.
+
+## Verify after install
+
+```
+python3 scripts/validate-skill.py ~/.hermes/skills/creative/tessera/SKILL.md
+hermes skills list | grep tessera
+```
+
+The validator checks frontmatter, description length, version, and required sections. It is the same script CI runs.
+
+## Layout
+
+```
+SKILL.md                  the router itself
+install.sh                copy into a Hermes profile
+scripts/validate-skill.py frontmatter and structure check
+references/routing.md     expanded routing table and tie breakers
+references/gates.md       what each gate runs and how to waive
+.github/workflows/ci.yml  validate on push and pull request
+.github/workflows/release.yml  package a zip on tag
+```
+
+## License
+
+MIT for the router text. unslop keeps CC BY 4.0 and its credit must travel with any copy or adaptation.
