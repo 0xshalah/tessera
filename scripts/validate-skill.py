@@ -76,7 +76,14 @@ def main(argv):
         if not NAME_RE.match(name):
             errors.append(f"name '{name}' breaks the spec pattern: lowercase, digits, hyphens, no edge or double hyphen")
         if name != path.parent.name:
-            errors.append(f"name '{name}' must match parent directory '{path.parent.name}'")
+            # A repo can hold the skill at its root under any clone directory
+            # name. The spec rule matters for the installed layout, which
+            # installers create as <skills>/<name>/. Skip the check at a repo
+            # root so a fresh clone still validates.
+            if (path.parent / ".git").exists():
+                print(f"note: parent directory is a repo root, name match not enforced here")
+            else:
+                errors.append(f"name '{name}' must match parent directory '{path.parent.name}'")
 
     compat = meta.get("compatibility", "")
     if len(compat) > SPEC_MAX_COMPATIBILITY:
