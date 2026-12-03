@@ -82,6 +82,8 @@ for h in $(echo "$HARNESS" | tr ',' ' '); do
   cp "$SRC_DIR/SKILL.md" "$dest/SKILL.md"
   cp "$SRC_DIR"/references/*.md "$dest/references/" 2>/dev/null || true
   cp "$SRC_DIR"/scripts/*.py "$dest/scripts/" 2>/dev/null || true
+  cp "$SRC_DIR/LICENSE" "$dest/LICENSE" 2>/dev/null || true
+  cp "$SRC_DIR/ACKNOWLEDGEMENTS.md" "$dest/ACKNOWLEDGEMENTS.md" 2>/dev/null || true
   echo "installed $h -> $dest"
   if [ -z "$first" ]; then first="$dest"; fi
   count=$((count + 1))

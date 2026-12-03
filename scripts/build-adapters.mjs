@@ -156,7 +156,7 @@ const HOSTS = [
         author: { name: "din", url: "https://github.com/0xshalah" },
         homepage: "https://github.com/0xshalah/tessera",
         repository: "https://github.com/0xshalah/tessera",
-        license: "MIT",
+        license: "CC-BY-NC-SA-4.0",
         skills: "./",
         interface: {
           displayName: "Tessera",
@@ -187,7 +187,7 @@ const HOSTS = [
         author: { name: "din" },
         homepage: "https://github.com/0xshalah/tessera",
         repository: "https://github.com/0xshalah/tessera",
-        license: "MIT",
+        license: "CC-BY-NC-SA-4.0",
         skills: "./",
       },
       null,

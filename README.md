@@ -91,4 +91,8 @@ references/gates.md       what each gate runs and how to waive
 
 ## License
 
-MIT for the router text. unslop keeps CC BY 4.0 and its credit must travel with any copy or adaptation.
+Tessera's own text is licensed CC BY-NC-SA 4.0: attribution, non commercial, share alike. If you remix it, credit it and keep the same license.
+
+The skills Tessera routes to keep their own licenses and are not bundled here. See ACKNOWLEDGEMENTS.md. unslop in particular is CC BY 4.0 by Damir Sokolovsky and its credit must travel in any copy or adaptation.
+
+Commercial use is not granted by this license. If you need it, ask the author.

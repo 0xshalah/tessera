@@ -3,7 +3,7 @@ name: tessera
 description: "UI craft router: Hallmark, StyleSeed, unslop, a11y."
 version: 1.5.0
 author: Hermes Agent for din
-license: MIT
+license: CC-BY-NC-SA-4.0
 compatibility: "Any Agent Skills host that can read files. Node 18+ for sloplint and snapshots, Python 3 for the validator, a browser for rendered checks. Each gate degrades explicitly when its tool is missing."
 platforms: [linux, macos, windows]
 metadata:
@@ -163,6 +163,8 @@ This user hates padding. The rules apply to every Tessera report:
 ## Credit
 
 unslop is by Damir Sokolovsky, licensed CC BY 4.0. This credit must travel with any copy or adaptation.
+
+Tessera itself is CC BY-NC-SA 4.0: credit it, do not sell it, share alike. Full upstream list in `ACKNOWLEDGEMENTS.md`.
 
 ## Red lines
 

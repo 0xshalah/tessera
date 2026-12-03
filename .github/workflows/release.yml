@@ -28,7 +28,7 @@ jobs:
           mkdir -p dist
           zip -r "dist/tessera-${GITHUB_REF_NAME}.zip" \
             SKILL.md AGENTS.md CLAUDE.md GEMINI.md \
-            references install.sh scripts docs README.md LICENSE \
+            references install.sh scripts docs README.md LICENSE ACKNOWLEDGEMENTS.md \
             .cursor .clinerules .windsurf .codex-plugin .claude-plugin \
             .github/copilot-instructions.md
           unzip -l "dist/tessera-${GITHUB_REF_NAME}.zip"
