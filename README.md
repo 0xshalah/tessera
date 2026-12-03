@@ -25,13 +25,24 @@ Tessera does not invent a fourth design doctrine. It routes to the right existin
 
 ## Install
 
+Any Agent Skills host, one command:
+
+```
+npx skills add 0xshalah/tessera        # detects your agent, 75+ hosts
+gh skill install 0xshalah/tessera      # GitHub CLI lane
+```
+
+Hermes and plain shell:
+
 ```
 git clone https://github.com/0xshalah/tessera.git
 cd tessera
-./install.sh
+./install.sh                    # Hermes
+./install.sh --harness auto     # every harness found on this machine
+./install.sh --list             # show the path table
 ```
 
-`install.sh` copies the skill into `~/.hermes/skills/creative/tessera` and, when they are missing, warns which sibling skills the routes depend on.
+Hosts without a skills system get a generated pointer (`AGENTS.md`, `GEMINI.md`, `.cursor/rules`, `.clinerules`, `.windsurf/rules`, Copilot instructions). Regenerate with `node scripts/build-adapters.mjs`, check with `--check`. Details and per-host evidence: docs/harness-matrix.md.
 
 ### Dependencies
 
@@ -59,7 +70,18 @@ The validator checks frontmatter, description length, version, and required sect
 
 ```
 SKILL.md                  the router itself
-install.sh                copy into a Hermes profile
+AGENTS.md                 generated pointer for AGENTS.md readers
+CLAUDE.md                 generated one line import
+GEMINI.md                 generated pointer
+.cursor/rules/            generated glob scoped rule
+.clinerules/              generated path scoped rule
+.windsurf/rules/          generated model decision rule
+.github/copilot-instructions.md  generated pointer
+.codex-plugin/            Codex plugin metadata
+.claude-plugin/           Claude Code plugin and marketplace
+docs/harness-matrix.md    per host paths and evidence
+install.sh                install into one or many harnesses
+scripts/build-adapters.mjs generates every pointer, --check detects drift
 scripts/validate-skill.py frontmatter and structure check
 references/routing.md     expanded routing table and tie breakers
 references/gates.md       what each gate runs and how to waive

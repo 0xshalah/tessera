@@ -1,0 +1,28 @@
+{
+  "name": "tessera",
+  "version": "1.5.0",
+  "description": "UI craft router: Hallmark, StyleSeed, unslop, a11y gates.",
+  "author": {
+    "name": "din",
+    "url": "https://github.com/0xshalah"
+  },
+  "homepage": "https://github.com/0xshalah/tessera",
+  "repository": "https://github.com/0xshalah/tessera",
+  "license": "MIT",
+  "skills": "./",
+  "interface": {
+    "displayName": "Tessera",
+    "shortDescription": "Route UI work to the right design skill and enforce the gates.",
+    "longDescription": "Tessera routes new pages to Hallmark, existing systems to StyleSeed, and repairs to unslop, then enforces sloplint and accessibility gates before handoff.",
+    "developerName": "din",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Design this screen with Tessera and run the gates",
+      "Audit this interface with Tessera and fix what it finds"
+    ]
+  }
+}

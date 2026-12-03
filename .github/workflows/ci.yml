@@ -16,7 +16,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate SKILL.md
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate SKILL.md against the spec
         run: python3 scripts/validate-skill.py SKILL.md
 
       - name: No em dash anywhere
@@ -26,17 +30,53 @@ jobs:
             exit 1
           fi
 
+      - name: Adapters match the generator
+        run: node scripts/build-adapters.mjs --check
+
+      - name: Every adapter points at a real search path
+        run: |
+          for f in AGENTS.md GEMINI.md CLAUDE.md .cursor/rules/tessera.mdc \
+                   .clinerules/tessera.md .windsurf/rules/tessera.md \
+                   .github/copilot-instructions.md; do
+            test -f "$f" || { echo "missing adapter: $f"; exit 1; }
+          done
+          grep -q "SKILL.md" AGENTS.md
+          grep -q "alwaysApply: false" .cursor/rules/tessera.mdc
+          grep -q "trigger: model_decision" .windsurf/rules/tessera.md
+
+      - name: Plugin metadata is valid JSON
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          for p in [".codex-plugin/plugin.json", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"]:
+              data = json.loads(pathlib.Path(p).read_text())
+              assert data.get("name"), p
+              print(p, "ok", data.get("version", ""))
+          PY
+
       - name: Shellcheck install script
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y shellcheck
           shellcheck install.sh
 
-      - name: Install script is idempotent
+      - name: Install into every harness, twice, in a throwaway home
         run: |
-          ./install.sh
-          ./install.sh
-          test -f "$HOME/.hermes/skills/creative/tessera/SKILL.md"
+          export HOME="$RUNNER_TEMP/fakehome"
+          mkdir -p "$HOME"
+          ./install.sh --harness all
+          ./install.sh --harness all
+          for p in \
+            ".hermes/skills/creative/tessera" \
+            ".agents/skills/tessera" \
+            ".claude/skills/tessera" \
+            ".cursor/skills/tessera" \
+            ".copilot/skills/tessera" \
+            ".gemini/skills/tessera" \
+            ".config/opencode/skills/tessera"; do
+            test -f "$HOME/$p/SKILL.md" || { echo "missing: $p"; exit 1; }
+          done
+          test -f "$HOME/.agents/skills/tessera/scripts/validate-skill.py"
 
   markdown:
     runs-on: ubuntu-latest

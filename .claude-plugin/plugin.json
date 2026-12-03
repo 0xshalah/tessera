@@ -1,0 +1,12 @@
+{
+  "name": "tessera",
+  "version": "1.5.0",
+  "description": "UI craft router: Hallmark, StyleSeed, unslop, a11y gates.",
+  "author": {
+    "name": "din"
+  },
+  "homepage": "https://github.com/0xshalah/tessera",
+  "repository": "https://github.com/0xshalah/tessera",
+  "license": "MIT",
+  "skills": "./"
+}

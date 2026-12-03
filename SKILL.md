@@ -1,9 +1,10 @@
 ---
 name: tessera
 description: "UI craft router: Hallmark, StyleSeed, unslop, a11y."
-version: 1.4.0
+version: 1.5.0
 author: Hermes Agent for din
 license: MIT
+compatibility: "Any Agent Skills host that can read files. Node 18+ for sloplint and snapshots, Python 3 for the validator, a browser for rendered checks. Each gate degrades explicitly when its tool is missing."
 platforms: [linux, macos, windows]
 metadata:
   hermes:
@@ -28,6 +29,25 @@ Expanded routing lives in `references/routing.md`. What each gate runs lives in 
 - **web-quality-skills** at `~/.hermes/vendor/design/web-quality-skills/`: performance budgets and Core Web Vitals.
 
 Resolve directories from the path the skill was loaded from. If a parent is missing, say so and continue with what exists. Never auto-install.
+
+## Harness portability
+
+Tessera is host neutral. Nothing in the pipelines assumes Hermes, Claude Code, Codex or Cursor.
+
+**Parent resolution order.** For each parent, try in order and stop at the first match:
+
+1. `$TESSERA_SKILLS_ROOT/<name>`, where the root is the directory that holds `tessera`.
+2. The sibling directory of the loaded skill, `../<name>`.
+3. The host skill roots, in this order: `.agents/skills`, `.hermes/skills`, `.claude/skills`, `.cursor/skills`, `.gemini/skills`, `.codex/skills`, `~/.config/agents/skills`, `~/.agents/skills`, `~/.hermes/skills`, `~/.claude/skills`.
+4. Interactive search of the workspace, once.
+
+When a parent is not found, name it, give the install command, and degrade the route. Do not guess a path and do not silently downgrade a gate to a vibe check.
+
+**Host adapters.** Rules-file hosts (Cursor, Windsurf, Cline, Copilot, Gemini, Codex, plain AGENTS.md readers) get a generated pointer, never a copy of this file. Regenerate with `node scripts/build-adapters.mjs`, verify with `--check`. The pointer exists so a host that cannot discover skills still learns that Tessera exists and where its SKILL.md lives.
+
+**Tool contract.** Pipelines use only: read a file, write a file, run a shell command. No host specific tool names. If a host has no shell, every gate that needs one is reported as skipped, never as passed.
+
+**Two lanes.** Native skills (`gh skill install`, `npx skills add`, host plugin marketplaces) give discovery and progressive disclosure. Adapters give reach into hosts with no skills system. Ship both, and never let the adapter become the source of truth.
 
 ## Routing table
 

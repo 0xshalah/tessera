@@ -1,0 +1,14 @@
+{
+  "name": "tessera",
+  "owner": {
+    "name": "0xshalah"
+  },
+  "plugins": [
+    {
+      "name": "tessera",
+      "source": "./",
+      "description": "UI craft router: Hallmark, StyleSeed, unslop, a11y gates.",
+      "version": "1.5.0"
+    }
+  ]
+}

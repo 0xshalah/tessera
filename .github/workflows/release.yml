@@ -19,13 +19,19 @@ jobs:
           python-version: "3.12"
 
       - name: Validate before packaging
-        run: python3 scripts/validate-skill.py SKILL.md
+        run: |
+          python3 scripts/validate-skill.py SKILL.md
+          node scripts/build-adapters.mjs --check
 
       - name: Build skill archive
         run: |
           mkdir -p dist
           zip -r "dist/tessera-${GITHUB_REF_NAME}.zip" \
-            SKILL.md references install.sh scripts README.md LICENSE
+            SKILL.md AGENTS.md CLAUDE.md GEMINI.md \
+            references install.sh scripts docs README.md LICENSE \
+            .cursor .clinerules .windsurf .codex-plugin .claude-plugin \
+            .github/copilot-instructions.md
+          unzip -l "dist/tessera-${GITHUB_REF_NAME}.zip"
 
       - name: Publish release
         uses: softprops/action-gh-release@v2

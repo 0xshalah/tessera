@@ -15,6 +15,11 @@ REQUIRED_SECTIONS = [
 ]
 
 MAX_DESCRIPTION = 60
+SPEC_MAX_DESCRIPTION = 1024
+SPEC_MAX_NAME = 64
+SPEC_MAX_BODY_LINES = 500
+SPEC_MAX_COMPATIBILITY = 500
+NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
 def split_frontmatter(text):
@@ -45,7 +50,7 @@ def main(argv):
         print("usage: validate-skill.py <path to SKILL.md>")
         return 2
 
-    path = Path(argv[1]).expanduser()
+    path = Path(argv[1]).expanduser().resolve()
     if not path.is_file():
         print(f"FAIL: not a file: {path}")
         return 1
@@ -64,8 +69,22 @@ def main(argv):
         if not meta.get(key):
             errors.append(f"frontmatter missing required key: {key}")
 
-    if meta.get("name") and meta["name"] != "tessera":
-        errors.append(f"name must be 'tessera', found '{meta['name']}'")
+    name = meta.get("name", "")
+    if name:
+        if len(name) > SPEC_MAX_NAME:
+            errors.append(f"name is {len(name)} chars, spec limit is {SPEC_MAX_NAME}")
+        if not NAME_RE.match(name):
+            errors.append(f"name '{name}' breaks the spec pattern: lowercase, digits, hyphens, no edge or double hyphen")
+        if name != path.parent.name:
+            errors.append(f"name '{name}' must match parent directory '{path.parent.name}'")
+
+    compat = meta.get("compatibility", "")
+    if len(compat) > SPEC_MAX_COMPATIBILITY:
+        errors.append(f"compatibility is {len(compat)} chars, spec limit is {SPEC_MAX_COMPATIBILITY}")
+
+    body_lines = len([l for l in body.strip().splitlines() if l.strip()])
+    if body_lines > SPEC_MAX_BODY_LINES:
+        errors.append(f"body is {body_lines} lines, spec recommends at most {SPEC_MAX_BODY_LINES}")
 
     desc = meta.get("description", "")
     if desc and len(desc) > MAX_DESCRIPTION:
