@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install Tessera as a skill for one or more agent harnesses.
 #
-#   ./install.sh                     install for Hermes (default)
+#   ./install.sh                     detect installed harnesses, install there
 #   ./install.sh --harness auto      every harness detected on this machine
 #   ./install.sh --harness all       every known harness directory
 #   ./install.sh --harness claude-code,cursor
@@ -13,7 +13,7 @@ set -euo pipefail
 
 SRC_DIR="$(cd "$(dirname "$0")" && pwd)"
 SCOPE="user"
-HARNESS="hermes"
+HARNESS="auto"
 
 usage() {
   sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'
@@ -66,7 +66,7 @@ detect() {
   [ -d "$HOME/.codex" ] && found="$found codex"
   [ -d "$HOME/.config/opencode" ] && found="$found opencode"
   [ -d "$HOME/.agents" ] && found="$found agents"
-  echo "${found:-hermes}"
+  echo "${found:-agents}"
 }
 
 case "$HARNESS" in

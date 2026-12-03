@@ -25,8 +25,8 @@ Expanded routing lives in `references/routing.md`. What each gate runs lives in 
 - **StyleSeed** at `../styleseed/`: project tokens, decision ledger, 22 workflows.
 - **unslop** at `../unslop/`: repair of screens that are already slop, 9 sequential passes, URL snapshot.
 - **extract-design-system** at `../extract-design-system/`: pull design tokens from a legacy site into `tokens.json` and `tokens.css`.
-- **a11y-agents** at `~/.hermes/vendor/design/a11y-agents/`: static WCAG scanner, 113 layered skills, guard hook.
-- **web-quality-skills** at `~/.hermes/vendor/design/web-quality-skills/`: performance budgets and Core Web Vitals.
+- **a11y-agents** at `${TESSERA_VENDOR_ROOT:-~/.hermes/vendor/design}/a11y-agents/`: static WCAG scanner, 113 layered skills, guard hook.
+- **web-quality-skills** at `${TESSERA_VENDOR_ROOT:-~/.hermes/vendor/design}/web-quality-skills/`: performance budgets and Core Web Vitals.
 
 Resolve directories from the path the skill was loaded from. If a parent is missing, say so and continue with what exists. Never auto-install.
 
@@ -46,6 +46,8 @@ When a parent is not found, name it, give the install command, and degrade the r
 **Host adapters.** Rules-file hosts (Cursor, Windsurf, Cline, Copilot, Gemini, Codex, plain AGENTS.md readers) get a generated pointer, never a copy of this file. Regenerate with `node scripts/build-adapters.mjs`, verify with `--check`. The pointer exists so a host that cannot discover skills still learns that Tessera exists and where its SKILL.md lives.
 
 **Tool contract.** Pipelines use only: read a file, write a file, run a shell command. No host specific tool names. If a host has no shell, every gate that needs one is reported as skipped, never as passed.
+
+**Vendor root.** `a11y-agents` and `web-quality-skills` are not skills. Resolve them from `$TESSERA_VENDOR_ROOT` when it is set, otherwise from `~/.hermes/vendor/design`. If neither exists, say which gate is unavailable and report it as skipped.
 
 **Two lanes.** Native skills (`gh skill install`, `npx skills add`, host plugin marketplaces) give discovery and progressive disclosure. Adapters give reach into hosts with no skills system. Ship both, and never let the adapter become the source of truth.
 

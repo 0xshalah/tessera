@@ -1,6 +1,6 @@
 # Tessera
 
-UI craft router for Hermes Agent. One front door for interfaces that look designed, obey the product design system, pass accessibility, and stay fast.
+One front door for interfaces that look designed, obey the product design system, pass accessibility, and stay fast. It runs on any AI coding harness that can read a file: Claude Code, Codex, Cursor, Copilot, Gemini CLI, Windsurf, Cline, OpenCode, Hermes, Amp, Zed, or a plain shell.
 
 Tessera does not invent a fourth design doctrine. It routes to the right existing skill, then enforces the gates.
 
@@ -32,14 +32,17 @@ npx skills add 0xshalah/tessera        # detects your agent, 75+ hosts
 gh skill install 0xshalah/tessera      # GitHub CLI lane
 ```
 
-Hermes and plain shell:
+No agent detection, or you prefer to control the path:
 
 ```
 git clone https://github.com/0xshalah/tessera.git
 cd tessera
-./install.sh                    # Hermes
-./install.sh --harness auto     # every harness found on this machine
-./install.sh --list             # show the path table
+./install.sh                       # detect installed harnesses
+./install.sh --harness auto        # every harness found on this machine
+./install.sh --harness claude-code,cursor
+./install.sh --harness all         # every known host directory
+./install.sh --project             # repo scope, uses .agents/skills
+./install.sh --list                # show the path table
 ```
 
 Hosts without a skills system get a generated pointer (`AGENTS.md`, `GEMINI.md`, `.cursor/rules`, `.clinerules`, `.windsurf/rules`, Copilot instructions). Regenerate with `node scripts/build-adapters.mjs`, check with `--check`. Details and per-host evidence: docs/harness-matrix.md.
@@ -55,16 +58,17 @@ Tessera is a router, so the skills it routes to must exist:
 - `a11y-agents` (required gate, vendored, not installed as skills)
 - `web-quality-skills` (optional performance budgets)
 
-Vendored scanners live under `~/.hermes/vendor/design/`. Copy them there, do not register their 113 sub skills individually.
+Vendored scanners default to `~/.hermes/vendor/design/`. On another host, put them anywhere and point `TESSERA_VENDOR_ROOT` at the folder. Do not register their 113 sub skills individually.
 
 ## Verify after install
 
 ```
-python3 scripts/validate-skill.py ~/.hermes/skills/creative/tessera/SKILL.md
-hermes skills list | grep tessera
+python3 <skill-dir>/scripts/validate-skill.py <skill-dir>/SKILL.md
 ```
 
-The validator checks frontmatter, description length, version, and required sections. It is the same script CI runs.
+`<skill-dir>` is wherever your host installed it, for example `~/.claude/skills/tessera`, `~/.agents/skills/tessera`, `~/.cursor/skills/tessera`, or `~/.hermes/skills/creative/tessera`. To confirm the host sees it, ask that host to list skills (`hermes skills list`, `/skills list` in Gemini CLI, the Skills panel in Cursor).
+
+The validator checks the Agent Skills spec fields, version, required sections, and the no em dash rule. It is the same script CI runs.
 
 ## Layout
 
